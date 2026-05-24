@@ -1,0 +1,51 @@
+{
+	"schemaVersion": 1,
+	"id": "dwarves-treasure",
+	"version": "${version}",
+	"name": "Dwarves Treasure",
+	"description": "This is an example description! Tell everyone what your mod is about!",
+	"authors": [
+		"oSparkk"
+	],
+	"contact": {
+		"homepage": "https://fabricmc.net/",
+		"sources": "https://github.com/FabricMC/fabric-example-mod"
+	},
+	"license": "CC0-1.0",
+	"icon": "assets/dwarves-treasure/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			{
+				"value": "osparkk.dwarvestreasure.DwarvesTreasure",
+				"adapter": "kotlin"
+			}
+		],
+		"client": [
+			{
+				"value": "osparkk.dwarvestreasure.client.DwarvesTreasureClient",
+				"adapter": "kotlin"
+			}
+		],
+		"fabric-datagen": [
+			{
+				"value": "osparkk.dwarvestreasure.client.DwarvesTreasureDataGenerator",
+				"adapter": "kotlin"
+			}
+		]
+	},
+	"mixins": [
+		"dwarves-treasure.mixins.json",
+		{
+			"config": "dwarves-treasure.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.19.2",
+		"minecraft": "~1.21.1",
+		"java": ">=21",
+		"fabric-api": "*",
+		"fabric-language-kotlin": "*"
+	}
+}
